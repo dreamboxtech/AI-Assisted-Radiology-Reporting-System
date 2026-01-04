@@ -1,0 +1,89 @@
+
+=== Tumor ===
+Overall accuracy: 0.9916
+
+Per-class accuracy:
+  glioma: 0.9867
+  meningioma: 0.9804
+  pituitary: 0.9967
+  notumor: 1.0000
+
+Classification report:
+              precision    recall  f1-score   support
+
+      glioma       1.00      0.99      0.99       300
+  meningioma       0.99      0.98      0.98       306
+   pituitary       0.99      1.00      0.99       300
+     notumor       1.00      1.00      1.00       405
+
+    accuracy                           0.99      1311
+   macro avg       0.99      0.99      0.99      1311
+weighted avg       0.99      0.99      0.99      1311
+
+
+=== Alzheimer ===
+Overall accuracy: 0.9352
+
+Per-class accuracy:
+  ND: 0.9969
+  VMD: 0.8284
+  MD: 0.9765
+  MoD: 0.9333
+
+Classification report:
+              precision    recall  f1-score   support
+
+          ND       0.89      1.00      0.94       652
+         VMD       0.99      0.83      0.90       443
+          MD       1.00      0.98      0.99       170
+         MoD       1.00      0.93      0.97        15
+
+    accuracy                           0.94      1280
+   macro avg       0.97      0.93      0.95      1280
+weighted avg       0.94      0.94      0.93      1280
+
+
+=== Combined ===
+Overall accuracy: 0.9637
+
+Per-class accuracy:
+  tumor:glioma: 0.9867
+  tumor:meningioma: 0.9804
+  tumor:pituitary: 0.9967
+  tumor:notumor: 1.0000
+  alz:ND: 0.9969
+  alz:VMD: 0.8284
+  alz:MD: 0.9765
+  alz:MoD: 0.9333
+
+Classification report:
+                  precision    recall  f1-score   support
+
+    tumor:glioma       1.00      0.99      0.99       300
+tumor:meningioma       0.99      0.98      0.98       306
+ tumor:pituitary       0.99      1.00      0.99       300
+   tumor:notumor       1.00      1.00      1.00       405
+          alz:ND       0.89      1.00      0.94       652
+         alz:VMD       0.99      0.83      0.90       443
+          alz:MD       1.00      0.98      0.99       170
+         alz:MoD       1.00      0.93      0.97        15
+
+        accuracy                           0.96      2591
+       macro avg       0.98      0.96      0.97      2591
+    weighted avg       0.97      0.96      0.96      2591
+
+
+=== Hierarchical (Gatekeeper → Specialist) ===
+Routing accuracy (normal/tumor/alzheimers): 0.5778
+Overall hierarchical accuracy (route + correct specialist label): 0.5627
+
+Routing classification report:
+              precision    recall  f1-score   support
+
+  alzheimers       1.00      0.46      0.63      1280
+       tumor       1.00      0.69      0.82      1311
+
+   micro avg       1.00      0.58      0.73      2591
+   macro avg       1.00      0.58      0.72      2591
+weighted avg       1.00      0.58      0.73      2591
+
